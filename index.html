@@ -28,7 +28,7 @@
                   filter 0.32s ease;
     }
     .match-card:hover {
-      transform: translateY(-6px) scale(1.015);
+      transform: translateY(-4px) scale(1.015);
       box-shadow: 0 20px 30px -10px rgba(37, 99, 235, 0.22);
       border-color: #3b82f6;
     }
@@ -40,7 +40,7 @@
     }
     .match-card .pick-badge {
       opacity: 0;
-      transform: translateY(12px) scale(0.7);
+      transform: translateY(10px) scale(0.7);
       transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: none;
     }
@@ -49,28 +49,31 @@
       z-index: 40;
       border-color: #f59e0b;
       background: linear-gradient(180deg, #fffbeb 0%, #ffffff 60%);
-      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45),
-                  0 0 60px 12px rgba(59, 130, 246, 0.45),
-                  0 35px 60px -15px rgba(15, 23, 42, 0.65);
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45),
+                  0 0 50px 10px rgba(59, 130, 246, 0.4),
+                  0 30px 50px -15px rgba(15, 23, 42, 0.65);
     }
+
+    /* 가로모드 및 일반 화면에서 좌우 카드가 중앙으로 모여 확대 */
+    #cardLeft.selected { transform: translateX(32%) translateY(-8px) scale(1.16); }
+    #cardRight.selected { transform: translateX(-32%) translateY(-8px) scale(1.16); }
+
     @media (min-width: 768px) {
-      #cardLeft.selected { transform: translateX(48%) translateY(-12px) scale(1.26); }
-      #cardRight.selected { transform: translateX(-48%) translateY(-12px) scale(1.26); }
+      #cardLeft.selected { transform: translateX(44%) translateY(-10px) scale(1.22); }
+      #cardRight.selected { transform: translateX(-44%) translateY(-10px) scale(1.22); }
     }
-    @media (max-width: 767px) {
-      .match-card.selected { transform: translateY(-10px) scale(1.16); }
-    }
+
     .match-card.selected .char-visual-box {
-      transform: scale(1.14);
-      box-shadow: 0 20px 35px -8px rgba(245, 158, 11, 0.4), 0 0 0 4px rgba(245, 158, 11, 0.6);
+      transform: scale(1.1);
+      box-shadow: 0 18px 30px -8px rgba(245, 158, 11, 0.4), 0 0 0 4px rgba(245, 158, 11, 0.6);
     }
-    .match-card.selected .char-title { transform: scale(1.18); color: #b45309; }
-    .match-card.selected .pick-badge { opacity: 1; transform: translateY(-4px) scale(1.15); }
+    .match-card.selected .char-title { transform: scale(1.12); color: #b45309; }
+    .match-card.selected .pick-badge { opacity: 1; transform: translateY(-2px) scale(1.08); }
 
     .match-card.not-selected {
       z-index: 10;
       opacity: 0.2;
-      transform: scale(0.84);
+      transform: scale(0.86);
       filter: grayscale(80%) blur(1.5px);
       pointer-events: none;
     }
@@ -130,25 +133,22 @@
     </div>
   </div>
 
-  <!-- 상단 헤더 -->
+  <!-- 상단 헤더 (학생 화면 전용: 관리자 진입 버튼 제거) -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-lg shadow-sm">★</span>
-        <div>
-          <h1 id="headerTitle" class="font-bold text-base sm:text-lg leading-tight text-slate-900">우리 학교 최애 월드컵</h1>
-          <p id="headerSub" class="text-xs text-slate-500">나만의 최애 TOP 1 뽑기</p>
+    <div class="max-w-5xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-base sm:text-lg shadow-sm shrink-0">★</span>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="font-bold text-sm sm:text-lg leading-tight text-slate-900 truncate">우리 학교 최애 월드컵</h1>
+          <p id="headerSub" class="text-[11px] sm:text-xs text-slate-500 truncate">나만의 최애 TOP 1 뽑기</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="currentUserBadge" class="hidden text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-200"></span>
-        <a href="./admin.html" class="text-xs font-semibold text-slate-400 hover:text-slate-700 px-2 py-1 rounded transition">관리자</a>
-      </div>
+      <span id="currentUserBadge" class="hidden text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200 shrink-0"></span>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col justify-center">
 
     <!-- 로딩/안내 화면 -->
     <section id="loadingSection" class="max-w-md w-full mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
@@ -158,23 +158,23 @@
     </section>
 
     <!-- 1. 학생 인증 (입장) 화면 -->
-    <section id="loginSection" class="hidden max-w-md w-full mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-      <div class="text-center mb-6">
+    <section id="loginSection" class="hidden max-w-lg w-full mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="text-center mb-5">
         <span id="tournamentBadge" class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold mb-2">
           토너먼트 준비 완료
         </span>
-        <h2 id="loginTitle" class="text-2xl font-black text-slate-900">학생 정보 입력</h2>
-        <p class="text-sm text-slate-500 mt-1.5">
-          1인 1회만 최종 제출할 수 있습니다.<br/>학년·반·번호·이름을 정확히 입력해 주세요.
+        <h2 id="loginTitle" class="text-xl sm:text-2xl font-black text-slate-900">학생 정보 입력</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          1인 1회만 최종 제출할 수 있습니다. 학년·반·이름을 선택하거나 입력해 주세요.
         </p>
       </div>
 
       <form id="loginForm" class="space-y-4">
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">학년</label>
             <select id="gradeInput" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 bg-white">
-              <option value="">선택</option>
+              <option value="">학년 선택</option>
               <option value="1">1학년</option>
               <option value="2">2학년</option>
               <option value="3">3학년</option>
@@ -185,100 +185,95 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">반</label>
-            <input type="number" id="classInput" min="1" max="20" placeholder="예: 2" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+            <select id="classInput" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 bg-white">
+              <option value="">반 선택</option>
+              <option value="1">1반</option>
+              <option value="2">2반</option>
+            </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">번호</label>
-            <input type="number" id="numberInput" min="1" max="50" placeholder="예: 15" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">이름</label>
+            <input type="text" id="nameInput" placeholder="이름 입력" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">이름</label>
-          <input type="text" id="nameInput" placeholder="이름을 입력하세요" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
-        </div>
-
-        <button type="submit" id="startBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-base mt-2">
+        <button type="submit" id="startBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-base">
           월드컵 시작하기
         </button>
       </form>
 
-      <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+      <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
         <p class="font-semibold text-slate-700">점수 산정 방식</p>
         <p>• 라운드 진출 및 최종 우승 시 각 <strong class="text-blue-600">+2점</strong> 누적</p>
         <p>• 결승 완료 후 결과가 마음에 들지 않으면 <strong>재도전</strong>이 가능하며, 최종 제출 후에는 재참여가 제한됩니다.</p>
       </div>
     </section>
 
-    <!-- 2. 토너먼트 진행 화면 -->
+    <!-- 2. 토너먼트 진행 화면 (가로모드 최적화: 2열 고정 나란히 배치) -->
     <section id="tournamentSection" class="hidden w-full">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
-            <span id="roundBadge" class="px-3.5 py-1 rounded-full text-sm font-black bg-blue-600 text-white transition-colors">64강</span>
-            <span id="matchCounter" class="text-sm font-bold text-slate-700">1 / 29 경기</span>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 mb-3 sm:mb-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="roundBadge" class="px-3 py-0.5 sm:py-1 rounded-full text-xs sm:text-sm font-black bg-blue-600 text-white transition-colors">64강</span>
+            <span id="matchCounter" class="text-xs sm:text-sm font-bold text-slate-700">1 / 29 경기</span>
           </div>
-          <span id="byeNotice" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"></span>
+          <span id="byeNotice" class="hidden text-[11px] sm:text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg"></span>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div id="progressBar" class="h-full bg-blue-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
         </div>
       </div>
 
-      <div class="text-center mb-5">
-        <p class="text-sm sm:text-base font-bold text-slate-600">더 마음에 드는 후보를 클릭하세요!</p>
+      <div class="text-center mb-3 sm:mb-4">
+        <p class="text-xs sm:text-base font-bold text-slate-600">더 마음에 드는 후보를 클릭하세요!</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch relative">
-        <div id="vsBadge" class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-14 h-14 rounded-full bg-slate-900 text-white font-black text-lg items-center justify-center shadow-lg border-4 border-slate-50 transition-opacity duration-200">VS</div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 items-stretch relative">
+        <div id="vsBadge" class="flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 rounded-full bg-slate-900 text-white font-black text-xs sm:text-base md:text-lg items-center justify-center shadow-lg border-2 sm:border-4 border-slate-50 transition-opacity duration-200">VS</div>
 
-        <div id="cardLeft" onclick="chooseWinner(0)" class="match-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-6 flex flex-col items-center justify-between select-none">
-          <span class="pick-badge inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs sm:text-sm font-black shadow-lg mb-2">
-            👑 선택 완료! +2점 진출
+        <div id="cardLeft" onclick="chooseWinner(0)" class="match-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-3 sm:p-5 flex flex-col items-center justify-between select-none min-w-0">
+          <span class="pick-badge inline-flex items-center gap-1 px-2.5 sm:px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] sm:text-xs md:text-sm font-black shadow-lg mb-1.5">
+            👑 선택 완료! +2점
           </span>
-          <div class="char-visual-box w-full aspect-square max-h-72 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center mb-4 border border-slate-100" id="imgWrapLeft"></div>
+          <div class="char-visual-box w-full aspect-square max-h-44 sm:max-h-60 md:max-h-72 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center mb-2.5 sm:mb-4 border border-slate-100" id="imgWrapLeft"></div>
           <div class="text-center w-full">
-            <span class="inline-block text-xs font-bold text-slate-400 mb-1" id="numLeft">#01</span>
-            <h3 class="char-title text-xl sm:text-2xl font-black text-slate-900 break-keep" id="nameLeft">후보 A</h3>
+            <span class="inline-block text-[11px] sm:text-xs font-bold text-slate-400 mb-0.5" id="numLeft">#01</span>
+            <h3 class="char-title text-sm sm:text-xl md:text-2xl font-black text-slate-900 truncate" id="nameLeft">후보 A</h3>
           </div>
         </div>
 
-        <div class="flex md:hidden items-center justify-center -my-2">
-          <span class="px-4 py-1 rounded-full bg-slate-900 text-white font-black text-xs">VS</span>
-        </div>
-
-        <div id="cardRight" onclick="chooseWinner(1)" class="match-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-6 flex flex-col items-center justify-between select-none">
-          <span class="pick-badge inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs sm:text-sm font-black shadow-lg mb-2">
-            👑 선택 완료! +2점 진출
+        <div id="cardRight" onclick="chooseWinner(1)" class="match-card cursor-pointer bg-white rounded-2xl border-2 border-slate-200 p-3 sm:p-5 flex flex-col items-center justify-between select-none min-w-0">
+          <span class="pick-badge inline-flex items-center gap-1 px-2.5 sm:px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] sm:text-xs md:text-sm font-black shadow-lg mb-1.5">
+            👑 선택 완료! +2점
           </span>
-          <div class="char-visual-box w-full aspect-square max-h-72 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center mb-4 border border-slate-100" id="imgWrapRight"></div>
+          <div class="char-visual-box w-full aspect-square max-h-44 sm:max-h-60 md:max-h-72 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center mb-2.5 sm:mb-4 border border-slate-100" id="imgWrapRight"></div>
           <div class="text-center w-full">
-            <span class="inline-block text-xs font-bold text-slate-400 mb-1" id="numRight">#02</span>
-            <h3 class="char-title text-xl sm:text-2xl font-black text-slate-900 break-keep" id="nameRight">후보 B</h3>
+            <span class="inline-block text-[11px] sm:text-xs font-bold text-slate-400 mb-0.5" id="numRight">#02</span>
+            <h3 class="char-title text-sm sm:text-xl md:text-2xl font-black text-slate-900 truncate" id="nameRight">후보 B</h3>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3. 결승 완료 및 재도전 / 최종 제출 화면 -->
-    <section id="resultSection" class="hidden max-w-2xl w-full mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-      <div class="text-center mb-6">
+    <section id="resultSection" class="hidden max-w-2xl w-full mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+      <div class="text-center mb-5">
         <span id="resultStatusBadge" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
           토너먼트 완료 (제출 전)
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">나의 최애 선택 결과</h2>
-        <p id="resultStudentInfo" class="text-sm text-slate-500 mt-1"></p>
+        <h2 class="text-xl sm:text-3xl font-black text-slate-900">나의 최애 선택 결과</h2>
+        <p id="resultStudentInfo" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
       </div>
 
-      <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300 rounded-2xl p-6 text-center mb-6">
+      <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300 rounded-2xl p-4 sm:p-6 text-center mb-5">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-black mb-3">
           <span id="championScoreBadge">👑 최종 우승</span>
         </div>
-        <div id="championImgWrap" class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-2xl bg-white border border-amber-200 overflow-hidden flex items-center justify-center mb-3 shadow-sm"></div>
-        <h3 id="championName" class="text-2xl font-black text-slate-900"></h3>
+        <div id="championImgWrap" class="w-32 h-32 sm:w-44 sm:h-44 mx-auto rounded-2xl bg-white border border-amber-200 overflow-hidden flex items-center justify-center mb-3 shadow-sm"></div>
+        <h3 id="championName" class="text-xl sm:text-2xl font-black text-slate-900"></h3>
       </div>
 
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 space-y-2.5 text-sm">
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5 space-y-2 text-xs sm:text-sm">
         <div class="flex justify-between items-center py-1 border-b border-slate-200">
           <span class="font-bold text-slate-600">🥈 준우승</span>
           <span id="runnerUpName" class="font-bold text-slate-900"></span>
@@ -293,11 +288,11 @@
         </div>
       </div>
 
-      <div id="actionButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button onclick="retryTournament()" class="w-full py-3.5 px-4 rounded-xl border-2 border-slate-300 hover:border-slate-400 bg-white text-slate-700 font-bold transition">
+      <div id="actionButtons" class="grid grid-cols-2 gap-3">
+        <button onclick="retryTournament()" class="w-full py-3 px-4 rounded-xl border-2 border-slate-300 hover:border-slate-400 bg-white text-slate-700 text-xs sm:text-sm font-bold transition">
           마음에 안 들어요 (다시 하기)
         </button>
-        <button id="submitFinalBtn" onclick="submitFinalResult()" class="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm transition">
+        <button id="submitFinalBtn" onclick="submitFinalResult()" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
           이 결과로 최종 제출하기
         </button>
       </div>
@@ -339,7 +334,7 @@
 
         if (tErr) throw tErr;
         if (!tournaments || tournaments.length === 0) {
-          showLoadingError("현재 진행 중인 월드컵이 없습니다.", "관리자 페이지에서 활동을 활성화해 주세요.");
+          showLoadingError("현재 진행 중인 월드컵이 없습니다.", "잠시 후 다시 시도해 주세요.");
           return;
         }
 
@@ -355,7 +350,7 @@
 
         if (cErr) throw cErr;
         if (!candidates || candidates.length < 2) {
-          showLoadingError("후보가 2개 이상 등록되어야 합니다.", "관리자 페이지에서 후보 이미지를 등록해 주세요.");
+          showLoadingError("후보가 2개 이상 등록되어야 합니다.", "진행 중인 후보 목록을 확인해 주세요.");
           return;
         }
 
@@ -513,11 +508,11 @@
       return arr;
     }
 
-    function makeStudentKey(grade, cls, num, name) {
-      return `${grade}-${Number(cls)}-${Number(num)}-${name.trim()}`;
+    function makeStudentKey(grade, cls, name) {
+      return `${grade}-${Number(cls)}-${name.trim()}`;
     }
 
-    function renderCharVisual(char, sizeClass = "text-3xl") {
+    function renderCharVisual(char, sizeClass = "text-2xl sm:text-3xl") {
       const colors = [
         "bg-blue-100 text-blue-700",
         "bg-emerald-100 text-emerald-700",
@@ -528,8 +523,8 @@
       ];
       const colorClass = colors[(char.displayNo || 1) % colors.length];
       const fallbackHtml = `
-        <div class="w-full h-full flex flex-col items-center justify-center ${colorClass} p-4">
-          <span class="text-xs font-extrabold opacity-70 mb-1">NO.${String(char.displayNo || 1).padStart(2, '0')}</span>
+        <div class="w-full h-full flex flex-col items-center justify-center ${colorClass} p-3">
+          <span class="text-[11px] font-extrabold opacity-70 mb-1">NO.${String(char.displayNo || 1).padStart(2, '0')}</span>
           <span class="${sizeClass} font-black tracking-tight text-center leading-snug">${(char.name || "").slice(0, 8)}</span>
         </div>
       `;
@@ -551,21 +546,20 @@
       e.preventDefault();
       const grade = document.getElementById("gradeInput").value;
       const cls = document.getElementById("classInput").value;
-      const num = document.getElementById("numberInput").value;
       const name = document.getElementById("nameInput").value.trim();
 
-      if (!grade || !cls || !num || !name) return;
+      if (!grade || !cls || !name) return;
 
       const startBtn = document.getElementById("startBtn");
       startBtn.disabled = true;
       startBtn.textContent = "확인 중...";
 
       try {
-        const key = makeStudentKey(grade, cls, num, name);
-        currentStudent = { key, grade: Number(grade), cls: Number(cls), num: Number(num), name };
+        const key = makeStudentKey(grade, cls, name);
+        currentStudent = { key, grade: Number(grade), cls: Number(cls), num: 0, name };
 
         const badge = document.getElementById("currentUserBadge");
-        badge.textContent = `${grade}학년 ${Number(cls)}반 ${Number(num)}번 ${name}`;
+        badge.textContent = `${grade}학년 ${Number(cls)}반 ${name}`;
         badge.classList.remove("hidden");
 
         const { data: existingList, error } = await db
@@ -648,7 +642,7 @@
 
       const badge = document.getElementById("roundBadge");
       badge.textContent = meta.text;
-      badge.className = `px-3.5 py-1 rounded-full text-sm font-black text-white transition-colors ${meta.color}`;
+      badge.className = `px-3 py-0.5 sm:py-1 rounded-full text-xs sm:text-sm font-black text-white transition-colors ${meta.color}`;
 
       const progressBar = document.getElementById("progressBar");
       progressBar.className = `h-full transition-all duration-300 rounded-full ${meta.color}`;
@@ -659,7 +653,7 @@
 
       const byeNotice = document.getElementById("byeNotice");
       if (roundSize === initialRoundSize && byeCount > 0) {
-        byeNotice.textContent = `부전승 ${byeCount}개 후보는 ${roundSize / 2}강에 자동 진출했습니다 (+2점)`;
+        byeNotice.textContent = `부전승 ${byeCount}개 후보는 ${roundSize / 2}강 자동 진출 (+2점)`;
         byeNotice.classList.remove("hidden");
       } else {
         byeNotice.classList.add("hidden");
@@ -767,7 +761,7 @@
       document.getElementById("resultStatusBadge").textContent = "토너먼트 완료 (제출 전)";
       document.getElementById("resultStatusBadge").className = "inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2";
       document.getElementById("resultStudentInfo").textContent =
-        `${currentStudent.grade}학년 ${currentStudent.cls}반 ${currentStudent.num}번 ${currentStudent.name}`;
+        `${currentStudent.grade}학년 ${currentStudent.cls}반 ${currentStudent.name}`;
 
       document.getElementById("championScoreBadge").textContent = `👑 최종 우승 (+${maxPts}점)`;
       document.getElementById("championImgWrap").innerHTML = renderCharVisual(champion, "text-2xl");
@@ -803,7 +797,7 @@
           student_key: currentStudent.key,
           grade: currentStudent.grade,
           class_no: currentStudent.cls,
-          student_no: currentStudent.num,
+          student_no: 0,
           student_name: currentStudent.name,
           champion_id: tournamentState.champion.id,
           champion_name: tournamentState.champion.name,
@@ -856,7 +850,7 @@
       document.getElementById("resultStatusBadge").textContent = "최종 제출 완료 (재참여 불가)";
       document.getElementById("resultStatusBadge").className = "inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2";
       document.getElementById("resultStudentInfo").textContent =
-        `${record.grade}학년 ${record.class_no}반 ${record.student_no}번 ${record.student_name}`;
+        `${record.grade}학년 ${record.class_no}반 ${record.student_name}`;
 
       document.getElementById("championScoreBadge").textContent = maxPts ? `👑 최종 우승 (+${maxPts}점)` : "👑 최종 우승";
       document.getElementById("championImgWrap").innerHTML = renderCharVisual(champ, "text-2xl");
@@ -881,3 +875,4 @@
   </script>
 </body>
 </html>
+```[cite: 2, 3, 4, 5]
