@@ -52,32 +52,34 @@
   <!-- 메인 본문 -->
   <main id="adminMain" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- 1. 활동(토너먼트) 선택 및 생성 바 -->
+    <!-- 1. 활동(토너먼트) 선택, 활성화, 삭제 및 생성 바 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex-1 min-w-[240px]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex-1 min-w-[260px]">
           <label class="block text-xs font-bold text-slate-500 mb-1">현재 관리 중인 활동 선택</label>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <select id="tournamentSelect" onchange="onSelectTournament(this.value)"
-              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-blue-600">
+              class="flex-1 min-w-[180px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-blue-600">
             </select>
             <button id="activateBtn" onclick="activateSelectedTournament()"
               class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap transition">
               이 활동을 학생용으로 활성화
             </button>
+            <button id="deleteTournamentBtn" onclick="deleteSelectedTournament()"
+              class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold whitespace-nowrap transition">
+              이 활동 삭제
+            </button>
           </div>
         </div>
 
-        <div class="flex items-end gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1">새 월드컵 활동 만들기</label>
-            <div class="flex gap-2">
-              <input type="text" id="newTournamentTitle" placeholder="예: 2학기 우리학교 캐릭터 월드컵"
-                class="w-56 sm:w-64 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-blue-600" />
-              <button onclick="createTournament()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
-                생성
-              </button>
-            </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">새 월드컵 활동 만들기</label>
+          <div class="flex gap-2">
+            <input type="text" id="newTournamentTitle" placeholder="예: 2학기 우리학교 캐릭터 월드컵"
+              class="w-56 sm:w-64 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-blue-600" />
+            <button onclick="createTournament()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
+              생성
+            </button>
           </div>
         </div>
       </div>
@@ -282,7 +284,7 @@
       if (!isCand) renderRankingsView();
     }
 
-    async function loadTournaments() {
+    async function loadTournaments(preferredId = null) {
       const { data, error } = await db
         .from("tournaments")
         .select("*")
@@ -308,10 +310,15 @@
         `<option value="${t.id}">${t.title} ${t.is_active ? "(현재 학생용 활성화됨)" : ""}</option>`
       ).join("");
 
-      const active = tournaments.find(t => t.is_active) || tournaments[0];
-      if (active) {
-        selectedTournamentId = active.id;
-        select.value = active.id;
+      const target =
+        (preferredId && tournaments.find(t => t.id === preferredId)) ||
+        tournaments.find(t => t.id === selectedTournamentId) ||
+        tournaments.find(t => t.is_active) ||
+        tournaments[0];
+
+      if (target) {
+        selectedTournamentId = target.id;
+        select.value = target.id;
         await refreshCurrentData();
       }
     }
@@ -341,9 +348,7 @@
       }
 
       input.value = "";
-      await loadTournaments();
-      document.getElementById("tournamentSelect").value = data.id;
-      await onSelectTournament(data.id);
+      await loadTournaments(data.id);
     }
 
     async function activateSelectedTournament() {
@@ -355,7 +360,51 @@
         return;
       }
       alert("선택한 활동이 학생용 페이지에 적용되었습니다.");
-      await loadTournaments();
+      await loadTournaments(selectedTournamentId);
+    }
+
+    async function deleteSelectedTournament() {
+      if (!selectedTournamentId) return;
+      const target = tournaments.find(t => t.id === selectedTournamentId);
+      const title = target ? target.title : "선택한 활동";
+
+      if (!confirm(`'${title}' 활동을 완전히 삭제할까요?\n해당 활동의 후보, 이미지, 학생 제출 결과가 모두 삭제됩니다.`)) {
+        return;
+      }
+
+      const btn = document.getElementById("deleteTournamentBtn");
+      btn.disabled = true;
+      btn.textContent = "삭제 중...";
+
+      try {
+        // 1. 해당 활동 후보들의 Storage 이미지 경로 수집 및 삭제
+        const { data: tourCandidates } = await db
+          .from("candidates")
+          .select("storage_path")
+          .eq("tournament_id", selectedTournamentId);
+
+        const paths = (tourCandidates || []).map(c => c.storage_path).filter(Boolean);
+        if (paths.length > 0) {
+          await db.storage.from(cfg.STORAGE_BUCKET || "tournament-images").remove(paths);
+        }
+
+        // 2. 활동 삭제 (candidates, submissions는 cascade로 함께 삭제됨)
+        const { error } = await db
+          .from("tournaments")
+          .delete()
+          .eq("id", selectedTournamentId);
+
+        if (error) throw error;
+
+        selectedTournamentId = null;
+        await loadTournaments();
+        alert(`'${title}' 활동이 삭제되었습니다.`);
+      } catch (err) {
+        alert("활동 삭제 오류: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "이 활동 삭제";
+      }
     }
 
     async function refreshCurrentData() {
@@ -773,5 +822,3 @@
 </body>
 </html>
 ```[cite: 2, 4]
-
-`config.js`에 실제 Supabase URL과 `anon` 키가 제대로 들어가 있는지 한 번 더 확인하신 뒤 사용하시면 됩니다[cite: 2, 3, 4].
